@@ -1,0 +1,129 @@
+---
+title: "协变量变化与条件变化的反例"
+subtitle: "A01 · 学号、姓名、班级"
+lang: zh-CN
+toc: false
+toc-title: "目录"
+toc-depth: 2
+format:
+  html:
+    embed-resources: true
+    html-math-method: mathml
+    theme: default
+    code-copy: true
+  pdf:
+    pdf-engine: xelatex
+    papersize: a4
+    geometry: margin=23mm
+    fontsize: 11pt
+    colorlinks: true
+    include-in-header:
+      text: |
+        \usepackage{fontspec}
+        \IfFontExistsTF{Noto Serif CJK SC}{
+          \setmainfont{Noto Serif CJK SC}
+          \setsansfont{Noto Sans CJK SC}
+          \setmonofont{Noto Sans Mono CJK SC}
+        }{
+          \IfFontExistsTF{Microsoft YaHei}{
+            \setmainfont{Microsoft YaHei}
+            \setsansfont{Microsoft YaHei}
+            \setmonofont{Microsoft YaHei}
+          }{
+            \IfFontExistsTF{PingFang SC}{
+              \setmainfont{PingFang SC}\setsansfont{PingFang SC}\setmonofont{PingFang SC}
+            }{
+              \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+              \setsansfont{FandolHei-Regular.otf}\setmonofont{FandolFang-Regular.otf}
+            }
+          }
+        }
+        \XeTeXlinebreaklocale "zh"
+        \XeTeXlinebreakskip=0pt plus 1pt
+        \setlength{\emergencystretch}{3em}
+        \linespread{1.18}
+---
+
+请根据自己的结果拟定正式标题。
+
+## 摘要与关键词
+
+> 最后回填约 150–250 字，给出问题、证据、主要结果和适用条件。
+
+［填写后删除提示］
+
+## 研究问题与预测
+
+> 明确对象、比较对象、改变的条件和一条可以推翻原判断的结果。
+
+［填写后删除提示］
+
+## 源域、目标域与可见信息
+
+> 谁进入样本？哪些量会改变？哪条稳定假设最关键？列出预测前、预测后和仅模拟器知道的量。
+
+［填写后删除提示］
+
+## 文献检索与取舍
+
+> 至少 6 篇，其中至少 4 篇为学术论文，至少 1 篇自行检索。写检索词、日期、纳入与排除理由。
+
+［填写后删除提示］
+
+## 第一条研究路线
+
+> 独立翻转两次时恰好翻转一次的概率是 $0.1(1-v)+0.9v$。
+
+［填写后删除提示］
+
+## 第二条路线与分歧
+
+> 按“监测输入”和“监测损失”整理两条研究路线。分别举出一次数据变而损失不变、损失变而数据不变的情景。
+
+［填写后删除提示］
+
+## 小实验及其局限
+
+> 只给特征能分清 B 和原环境吗？
+
+［填写后删除提示］
+
+## 结果与核验
+
+> 给出一对同条件数字、一次额外核验和最值得解释的例外。
+
+［填写后删除提示］
+
+表 1　分类错误率。A 为只平移无关列，B 为改变标签规则。
+
+| 漂移强度 | A 均值与波动 | B 均值与波动 | 备注 |
+| --- | --- | --- | --- |
+| 0 | … | … | … |
+| 0.25 | … | … | … |
+| 0.75 | … | … | … |
+| 自选 | … | … | … |
+
+图 1　将下面一行复制到代码块外，再写明横纵轴、样本数和图例。
+
+```markdown
+![请填写图题](output/compare.png)
+```
+
+## 讨论与结论
+
+> 回答开头的问题，说明证据不能支持什么。下一步最需要补充哪类观测？
+
+［填写后删除提示］
+
+## 参考文献与数据
+
+> 列出实际查阅来源和对应章节、图表或公式。说明数据许可与模拟过程。
+
+［填写后删除提示］
+
+## 附录与工具声明
+
+> 报告环境、种子、额外设置和复现步骤，附个人证据表及 AI 使用和核验说明。
+
+［填写后删除提示］
+

@@ -1,0 +1,132 @@
+---
+title: "输入变了，模型一定变差吗？"
+subtitle: "A01 · 分布漂移 · 文献综述"
+lang: zh-CN
+toc: false
+toc-title: "目录"
+toc-depth: 2
+format:
+  html:
+    embed-resources: true
+    html-math-method: mathml
+    theme: default
+    code-copy: true
+  pdf:
+    pdf-engine: xelatex
+    papersize: a4
+    geometry: margin=23mm
+    fontsize: 11pt
+    colorlinks: true
+    include-in-header:
+      text: |
+        \usepackage{fontspec}
+        \IfFontExistsTF{Noto Serif CJK SC}{
+          \setmainfont{Noto Serif CJK SC}
+          \setsansfont{Noto Sans CJK SC}
+          \setmonofont{Noto Sans Mono CJK SC}
+        }{
+          \IfFontExistsTF{Microsoft YaHei}{
+            \setmainfont{Microsoft YaHei}
+            \setsansfont{Microsoft YaHei}
+            \setmonofont{Microsoft YaHei}
+          }{
+            \IfFontExistsTF{PingFang SC}{
+              \setmainfont{PingFang SC}\setsansfont{PingFang SC}\setmonofont{PingFang SC}
+            }{
+              \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+              \setsansfont{FandolHei-Regular.otf}\setmonofont{FandolFang-Regular.otf}
+            }
+          }
+        }
+        \XeTeXlinebreaklocale "zh"
+        \XeTeXlinebreakskip=0pt plus 1pt
+        \setlength{\emergencystretch}{3em}
+        \linespread{1.18}
+---
+
+## 任务
+
+**文献综述 · 基础 · 建议 6–8 小时**　协变量变化与条件变化的反例
+
+### 先确定你能知道什么
+
+源、目标各 800 行、32 个标准正态特征。判别器看第一列正负，标签带 10% 独立翻转。
+
+A 将第二列加 3v；B 保持特征原样，以概率 v 再翻转标签。上线只见 X，错误率在揭晓标签后评价。
+
+课程模拟数据。随机过程与参数均在实验代码中给出。只能对本设定作判断。
+
+### 亲手做一次对照
+
+1. 在运行前预测。把漂移强度从 0 调到 0.75，两组的差距会扩大、缩小还是不变？写一句理由。
+2. 依次考察 0、0.25、0.75。A 表示只平移无关列，B 表示改变标签规则。主要记录分类错误率。每档使用相同的五个种子，先看同一轮再看汇总。
+3. 加入 0.1 或 0.5 中的一档，说明选择理由。在逐轮表中核对三个附加字段，依次为A 的列均值差、B 的列均值差、B 理论错误率。
+4. **独立任务**　按“监测输入”和“监测损失”整理两条研究路线。分别举出一次数据变而损失不变、损失变而数据不变的情景。
+
+**关键关系**　独立翻转两次时恰好翻转一次的概率是 $0.1(1-v)+0.9v$。
+
+**纸笔题**　原先错 10%，再独立翻转一半标签，预期错多少？
+
+**核对思路**　50%。本来正确和错误的两群各有一半最终出错。
+
+**答辩自检**　只给特征能分清 B 和原环境吗？
+
+**选做**　把 A 的平移移到第一列并按新特征重新生成稳定规则的标签。
+
+### 论文应保留的证据
+
+按两种研究观点组织正文，交六行证据矩阵和小实验。找出一处因假设、数据或指标不同而产生的表面矛盾。 检索与纳入 6 分，逐篇可定位证据 8 分，跨文献综合 11 分。
+
+建议正文顺序为文献检索与取舍、第一条研究路线、第二条路线与分歧、小实验及其局限。
+
+### 阅读入口
+
+至少 6 篇，其中至少 4 篇为学术论文，至少 1 篇自行检索。写检索词、日期、纳入与排除理由。 下面的阅读提示帮助你定位原文。引用前核对版本、章节与图表。
+
+1. Quiñonero-Candela 等编（2009）· MIT Press，[Dataset Shift in Machine Learning](https://mitpress.mit.edu/9780262170055/dataset-shift-in-machine-learning/)　问题分类与早期方法。
+
+2. Rabanser, Günnemann & Lipton（2019）· NeurIPS，[Failing Loudly: An Empirical Study of Methods for Detecting Dataset Shift](https://arxiv.org/abs/1810.11953)　比较漂移检测策略。
+
+3. Podkopaev & Ramdas（2022）· ICLR，[Tracking the Risk of a Deployed Model and Detecting Harmful Distribution Shifts](https://arxiv.org/abs/2110.06177)　面向风险的序贯监测。
+
+4. Ben-David 等（2010）· Machine Learning，[A Theory of Learning from Different Domains](https://doi.org/10.1007/s10994-009-5152-4)　理解联合最佳误差项。
+
+5. Ovadia 等（2019）· NeurIPS，[Can You Trust Your Model’s Uncertainty? Evaluating Predictive Uncertainty Under Dataset Shift](https://arxiv.org/abs/1906.02530)　分布改变下的预测不确定性。
+
+## 开始实验
+
+每人只选一题。已配好课程环境时可直接运行。首次安装建议使用 Python 3.11 或 3.12，进入解压后的题号目录，在终端中运行下列命令。
+
+```bash
+python -m pip install -r requirements.txt
+python -m jupyterlab
+```
+
+只下载总实验册时，先安装 JupyterLab、NumPy、pandas、SciPy、Matplotlib、threadpoolctl 和 scikit-learn 1.5 至 1.8。安装依赖和访问文献需要网络。实验本身使用本地数据或固定生成规则，无需 GPU。
+
+- **总实验册**　开头设置 `TOPIC = "A01"` 或改成其他题号。选择“重启内核并运行全部”，找到“结果与核验”。只运行选中题目，结果存入 `Shift_runs/题号/output`。
+- **单题包**　先解压，阅读 `task.qmd`。在 `lab.ipynb` 运行第一轮，保留同目录下的 `data.npz`。使用 `evidence.csv` 记录证据，在 `paper.qmd` 写作。
+- **第二次运行**　将 `EXTRA = None` 改为题目给出的一个数值，保留前三档。先备份旧输出。同题重跑会更新输出。C 类还要补写所选题号的 student 函数。
+
+找不到数据时检查当前目录；参数修改未生效时重启并全部运行。遇到困难先记下题号、单元位置、最后一行报错和已尝试的操作。暂时没有环境时，先做纸笔题和原文定位。
+
+## 三周安排与提交
+
+1. **第 7 天**　交题号、预测、首次运行的一对数字。指出哪些信息在预测时不可见。
+2. **第 14 天**　交新增条件、一张图、证据表草稿和一个仍不能解释的结果。
+3. **第 21 天**　交“题号_学号.zip”。其中包括论文 PDF、带输出的 Notebook、数据及输出目录、个人证据表和补充代码。准备 90 秒说明。校内平台日期优先。
+
+正文建议 2000–3500 个汉字，综述可至 4000 字。至少有一图一表，注明变量、单位、分母、五轮波动和结果边界。输出目录中的 `runs.csv` 是逐轮表，`summary.csv` 是均值、样本标准差和中位数，`compare.png` 是对照图，`protocol.json` 记录版本和选择。五轮用于课堂比较，不自动提供显著性或总体保证。结果不符合预期同样可以得到高分。
+
+使用 AI 时请保留一条具体核验记录，指出采纳或否决的内容及依据。不得编造原文、读数、用户或事件。不要使用真实个人信息。未使用 AI 也请注明。
+
+## 百分制评分
+
+| 项目 | 分值 | 核验标准 |
+| --- | --- | --- |
+| 问题与预测 | 10 | 说出源、目标、比较对象和可以推翻预测的证据。 |
+| 数据与可见信息 | 20 | 写清哪项改变、哪项保持、标签何时可用，避免把答案用于训练。 |
+| 本类专属证据 | 25 | 按题型规定的分项核验。 |
+| 结果与判断 | 20 | 至少一张图、一张表、一对同条件数字，并解释波动或反例。 |
+| 复现与核对 | 15 | 能从头运行，含自选条件、核验记录和完整输出。 |
+| 写作与引用 | 10 | 来源可定位，表述有边界，说明工具使用。 |

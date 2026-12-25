@@ -1,0 +1,92 @@
+---
+title: "卡住时从这里继续"
+subtitle: "A01 · 协变量变化与条件变化的反例"
+lang: zh-CN
+toc: false
+toc-title: "目录"
+toc-depth: 2
+format:
+  html:
+    embed-resources: true
+    html-math-method: mathml
+    theme: default
+    code-copy: true
+  pdf:
+    pdf-engine: xelatex
+    papersize: a4
+    geometry: margin=23mm
+    fontsize: 11pt
+    colorlinks: true
+    include-in-header:
+      text: |
+        \usepackage{fontspec}
+        \IfFontExistsTF{Noto Serif CJK SC}{
+          \setmainfont{Noto Serif CJK SC}
+          \setsansfont{Noto Sans CJK SC}
+          \setmonofont{Noto Sans Mono CJK SC}
+        }{
+          \IfFontExistsTF{Microsoft YaHei}{
+            \setmainfont{Microsoft YaHei}
+            \setsansfont{Microsoft YaHei}
+            \setmonofont{Microsoft YaHei}
+          }{
+            \IfFontExistsTF{PingFang SC}{
+              \setmainfont{PingFang SC}\setsansfont{PingFang SC}\setmonofont{PingFang SC}
+            }{
+              \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+              \setsansfont{FandolHei-Regular.otf}\setmonofont{FandolFang-Regular.otf}
+            }
+          }
+        }
+        \XeTeXlinebreaklocale "zh"
+        \XeTeXlinebreakskip=0pt plus 1pt
+        \setlength{\emergencystretch}{3em}
+        \linespread{1.18}
+---
+
+## 先做五分钟
+
+**（先写下你的判断。）**　原先错 10%，再独立翻转一半标签，预期错多少？
+
+**（只改一个量。）**　把漂移强度设成 0.1 或 0.5。在以下两句中各填一个空。
+
+- 我预期分类错误率会发生 ______ 变化，理由是 ______。
+- 如果同一轮出现 ______，我就需要修改这个判断。
+
+## 本题提示
+
+给两段摘要各画一条线，分别标出检验对象和标签要求。若只分析特征检测率，就不要把它填到损失变化一列。
+
+**先查这组关键词**　`harmful distribution shift unlabeled risk monitoring`。可从任务书第一篇文献的摘要和图表开始，将搜索词缩短到两三个概念，再查相近方法。原文受限时优先找公开的会议页或作者版本，记录真正阅读的版本。
+
+**（先填证据表第一行。）**　打开 evidence.csv。第一列填写“文献及位置”，最后一列回答“与本题差别”。将正文里的对应论断标上表中行号。综述题的六条证据分别来自六篇文献，其余题型按实际需要增删行。
+
+## 从输出找回一个结论
+
+打开 output/runs.csv，筛选 seed 等于 17 的行，再看同一档 setting。
+
+| 列 | 如何读 |
+| --- | --- |
+| A | 只平移无关列 |
+| B | 改变标签规则 |
+| aux1 | A 的列均值差 |
+| aux2 | B 的列均值差 |
+| aux3 | B 理论错误率 |
+
+把原始读数和单位写在草稿上。再到 output/summary.csv 查看五轮均值与样本标准差。先判断两列是否可直接相减。若两列是不同事件、不同分母或不同假设，分别报告。
+
+**（用自己的话写成一段。）**　在 ______ 条件下，我观察到 ______。同样的比较换到 ______ 条件时，结果 ______。这支持 ______，但还缺 ______ 才能进一步判断。
+
+## 复现与排错
+
+- 数据文件中每个键以 s 和种子开头。数据字典列明形状，make 生成基础数组，experiment 施加具体变化。请按题目说明区分可用量与模拟真值。
+- 缺少 Python 依赖时按 task.qmd 安装。若 data.npz 丢失，先从压缩包恢复，也可在空目录运行随包的 make_data.py 后拷回。不要在压缩包预览窗口运行。
+- 新增条件后记得重启内核并全部运行。若出现意外结果，记录题号、种子、参数、预期、实际和一行错误信息。不要删除不符合预测的实验。
+- 写 paper.qmd 时保留文件开头的配置，改标题、姓名与正文，删除提示。安装 Quarto、XeLaTeX 和可用的中文字体后，可在题号目录运行以下任一命令。
+
+```bash
+quarto render paper.qmd --to pdf
+quarto render paper.qmd --to html
+```
+
+交稿清单见 task.qmd。**答辩前再练一次**　只给特征能分清 B 和原环境吗？
